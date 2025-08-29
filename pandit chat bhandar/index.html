@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandit Chat Bhandar</title>
+  
+  <!-- Bootstrap & Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar (loaded from external file) -->
+  <div id="navbar-placeholder"><!-- navbar.html -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">Pandit Chat Bhandar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNavDropdown">
+      <!-- Left-side nav links -->
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="order-details.html">Order Details</a></li>
+        <li class="nav-item"><a class="nav-link" href="addtocart.html">AddToCart</a></li>
+        <li class="nav-item"><a class="nav-link" href="contactus.html">Contact Us</a></li>
+      </ul>
+
+      <!-- Right-side login/profile -->
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+            <i class="fas fa-user-circle me-2"></i> John Doe
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</div>
+
+  <!-- Bootstrap Carousel (Image Slider) -->
+  <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Carousel Items -->
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="sliderimg1.jpg" class="d-block w-100" alt="Delicious Chat 1" style="height: 450px; object-fit: cover;">
+      </div>
+      <div class="carousel-item">
+        <img src="sliderimg2.jpg" class="d-block w-100" alt="Delicious Chat 2" style="height: 450px; object-fit: cover;">
+      </div>
+      <div class="carousel-item">
+        <img src="mainimg.jpg" class="d-block w-100" alt="Delicious Chat 3" style="height: 450px; object-fit: cover;">
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- About Us Section -->
+  <section class="py-5 bg-light" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Image -->
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="sliderimg3.jpg" alt="About Us" class="img-fluid rounded shadow">
+        </div>
+        <!-- Text -->
+        <div class="col-md-6">
+          <h2 class="mb-4">About Us</h2>
+          <p style="text-align: justify;">
+            Welcome to <strong>Pandit Chat Bhandar</strong> – where taste meets tradition! We serve mouth-watering chaats, snacks, and beverages crafted from authentic recipes and fresh ingredients. 
+          </p>
+          <p style="text-align: justify;">
+            From spicy pani puri to delicious dahi bhalla, our mission is to give every food lover a delightful experience. We’ve been a part of your celebrations, snacks, and street food cravings for years — and we continue to spice up every bite!
+          </p>
+          <a href="menu.html" class="btn btn-primary mt-3">Explore Our Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional Background visuals (if any) -->
+  <div class="bg"></div>
+  <div class="bg bg2"></div>
+  <div class="bg bg3"></div>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 bg-dark text-light">
+    <div id="map"></div>
+    &copy; 2025 Pandit Chat Bhandar | All Rights Reserved
+  </footer>
+
+  <!-- Load Navbar via JavaScript -->
+  <script>
+    fetch("navbar.html")
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("navbar-placeholder").innerHTML = data;
+      });
+  </script>
+
+
+<script>
+      function initMap() {
+        // Map options
+        const options = {
+          zoom: 12,
+          center: { lat: 26.4499, lng: 74.6399 } // Example: Ajmer
+        };
+
+        // New map
+        const map = new google.maps.Map(document.getElementById('map'), options);
+
+        // Add marker
+        const marker = new google.maps.Marker({
+          position: options.center,
+          map: map,
+          title: "Ajmer, Rajasthan"
+        });
+      }
+    </script>
+
+    <!-- Load Google Maps API (async) -->
+    <script async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCaMoE0t7vP8aTjiL-s-o94JIwH5WjekiY&callback=initMap">
+    </script>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
